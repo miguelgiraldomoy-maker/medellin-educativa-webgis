@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medellín | Agua y Educación</title>
+
+    <!-- Biblioteca cartográfica Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- Diseño visual -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #174c3c;
+            color: white;
+            padding: 16px 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        p {
+            margin: 6px 0 0;
+            font-size: 14px;
+        }
+
+        #map {
+            flex: 1;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Medellín | Agua y Educación</h1>
+        <p>Visor cartográfico ambiental escolar · Prototipo v0.1</p>
+    </header>
+
+    <div id="map"></div>
+
+    <script>
+        // Crear mapa centrado en Medellín
+        const map = L.map('map').setView(
+            [6.2476, -75.5658], 12
+        );
+
+        // Incorporar mapa base de OpenStreetMap
+        L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }
+        ).addTo(map);
+
+        // Incorporar escala cartográfica
+        L.control.scale({
+            metric: true,
+            imperial: false
+        }).addTo(map);
+    </script>
+
+</body>
+</html>
