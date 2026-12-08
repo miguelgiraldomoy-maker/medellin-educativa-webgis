@@ -1,0 +1,210 @@
+
+/* Medellín Educativa - Prototipo V01 */
+/* Identidad visual y diseño adaptable */
+
+:root {
+    --verde: #17634D;
+    --verde-oscuro: #203F36;
+    --verde-claro: #25836C;
+    --ocre: #C18D45;
+    --fondo: #F4F3ED;
+    --texto: #52665C;
+    --bordes: #D9DFD8;
+    --blanco: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--verde-oscuro);
+}
+
+/* Encabezado */
+
+header {
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 20px 25px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+header p {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+header span {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* Distribución de la aplicación */
+
+main {
+    display: flex;
+    height: 75vh;
+    min-height: 450px;
+}
+
+/* Panel de consultas */
+
+#panel {
+    width: 320px;
+    flex-shrink: 0;
+    padding: 20px;
+    background: var(--blanco);
+    overflow-y: auto;
+    border-right: 1px solid var(--bordes);
+}
+
+#panel h2 {
+    font-size: 17px;
+    margin: 8px 0 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 14px 0 6px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--bordes);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input, select {
+    background: var(--blanco);
+    color: var(--verde-oscuro);
+}
+
+button {
+    margin-top: 15px;
+    background: var(--verde);
+    color: var(--blanco);
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--verde-claro);
+}
+
+/* Mapa */
+
+#map {
+    flex: 1;
+    min-width: 0;
+    min-height: 350px;
+    background: var(--fondo);
+}
+
+/* Resultados de búsqueda */
+
+#contador {
+    font-size: 13px;
+    color: var(--texto);
+    margin: 18px 0;
+}
+
+#resultados {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.resultado {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--bordes);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.resultado:hover {
+    background: var(--fondo);
+}
+
+/* Convenciones cartográficas */
+
+.punto {
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.principal {
+    width: 12px;
+    height: 12px;
+    background: var(--verde);
+}
+
+.secundaria {
+    width: 9px;
+    height: 9px;
+    background: var(--ocre);
+}
+
+/* Créditos y fuentes */
+
+footer {
+    padding: 12px 25px;
+    font-size: 11px;
+    color: var(--texto);
+    border-top: 1px solid var(--bordes);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    main {
+        flex-direction: column;
+        height: auto;
+    }
+
+    #panel {
+        width: 100%;
+        padding: 15px;
+        border-right: none;
+    }
+
+    #map {
+        width: 100%;
+        height: 60vh;
+        flex: none;
+    }
+
+    #resultados {
+        max-height: 160px;
+    }
+
+    input, select {
+        font-size: 16px;
+    }
+
+}
